@@ -209,7 +209,6 @@ function viewCalc(){
     +'<button onclick="newLoadout()">新增</button><button class="danger" onclick="delLoadout()">刪除</button></div>'
     +'<div class="row" style="margin-top:6px"><b>陣型</b><select id="formSel">'+FORMATIONS.map(f=>'<option'+(f.name===formationOf(lo).name?' selected':'')+'>'+f.name+'</option>').join('')+'</select>'
     +'<span class="sub">'+formationOf(lo).desc+'</span></div>'
-    +(()=>{const hs=hostessOfLoadout(lo);return '<div class="row" style="margin-top:6px"><b>女公關</b>'+(hs?'<img class="timg" src="'+hs.img+'" alt="">':'')+'<select id="hostessSel"><option value="">（未選女公關）</option>'+HOSTESSES.map(h=>'<option value="'+h.name+'"'+(hs&&hs.name===h.name?' selected':'')+'>'+h.name+'（'+h.skill+'）</option>').join('')+'</select>'+(hs?'<span class="sub">'+hs.encText+'；'+hs.resText+'</span>':'')+'</div>'+(hs?'<div class="skill">技能《'+hs.skill+'》'+esc(hs.desc)+'</div>':'');})()
     +'<div class="note">改任何選擇（包括陣型、女公關）會即時儲存同同步畀所有朋友。陣型效果已計入試算：傷害降低計入傷害減免%、造成傷害提升顯示為造成傷害%、反擊/連擊/暴擊加落相應欄。計算係簡單加總百分比估算，同遊戲實際疊加方式可能有出入。</div></div>';
   lo.slots.forEach((slot,i)=>{
     const {p,ts,bp,c,pos,hit}=slotCalc(slot,lo,i);
@@ -234,6 +233,9 @@ function viewCalc(){
   h+='<div class="card"><b>全隊總計 / 平均</b><table><tr><th></th><th>總計</th><th>平均</th></tr>';
   BASE.concat(PCT).forEach(([k,label])=>h+='<tr><td>'+label+'</td><td>'+tot[k]+'</td><td>'+avg[k]+'</td></tr>');
   h+='</table></div>';
+  h+='<div class="card">'
+    +(()=>{const hs=hostessOfLoadout(lo);return '<div class="row"><b>女公關</b>'+(hs?'<img class="timg" src="'+hs.img+'" alt="">':'')+'<select id="hostessSel"><option value="">（未選女公關）</option>'+HOSTESSES.map(h=>'<option value="'+h.name+'"'+(hs&&hs.name===h.name?' selected':'')+'>'+h.name+'（'+h.skill+'）</option>').join('')+'</select>'+(hs?'<span class="sub">'+hs.encText+'；'+hs.resText+'</span>':'')+'</div>'+(hs?'<div class="skill">技能《'+hs.skill+'》'+esc(hs.desc)+'</div>':'');})()
+    +'</div>';
   return h;
 }
 function viewPartners(){
