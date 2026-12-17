@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="人中之龍配裝">
+<meta name="theme-color" content="#14161c">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20180%20180%27%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20rx%3D%2736%27%20fill%3D%27%2314161c%27/%3E%3Ccircle%20cx%3D%2790%27%20cy%3D%2790%27%20r%3D%2768%27%20fill%3D%27none%27%20stroke%3D%27%23c9a227%27%20stroke-width%3D%278%27/%3E%3Ctext%20x%3D%2790%27%20y%3D%27118%27%20font-size%3D%2776%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e8c85a%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%3E%E9%BE%8D%3C/text%3E%3C/svg%3E">
 <title>人中之龍配裝試算（同步版）</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#14161c;color:#eee;font-size:15px}
@@ -72,19 +78,48 @@ details{margin-top:8px}summary{cursor:pointer;color:#e8c85a;font-size:13px}
 .banner .bskill{font-size:21px;font-weight:800;color:#e8c85a;white-space:nowrap}
 .roundtag{position:absolute;left:10px;bottom:10px;z-index:6;background:rgba(10,12,18,.82);border:1px solid #c9a227;color:#e8c85a;font-weight:800;border-radius:8px;padding:5px 12px}
 @media(max-width:560px){.stage{height:400px}.troop{width:92px}.troop.blue{left:7%}.troop.red{right:7%}.troop.blue.charge{transform:translateX(44px)}.troop.red.charge{transform:translateX(-44px)}.pcard{min-width:108px}.banner .bskill{font-size:17px}}
+
+/* 手機版 */
+#installBtn{float:right;padding:6px 10px;font-size:13px}
+nav button .ic{display:none}
+@media(max-width:700px){
+ body{font-size:16px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ header{padding:10px 12px}h1{font-size:17px}
+ nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(29,32,41,.97);border-top:2px solid #c9a227;box-shadow:0 -4px 16px rgba(0,0,0,.45)}
+ nav button{flex:1;min-width:0;min-height:56px;padding:4px 1px;border:0;background:transparent;border-radius:10px;font-size:11px;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+ nav button .ic{display:block;font-size:20px;line-height:1}
+ nav button.on{background:rgba(201,162,39,.22);color:#e8c85a}
+ main{padding:10px 10px 18px}
+ .card{padding:14px;border-radius:14px}
+ .grid{grid-template-columns:1fr}
+ .item img{height:190px}
+ button,select,input{min-height:44px}
+ select,input,textarea{font-size:16px;padding:10px}
+ .row>*{flex:1 1 auto}
+ .row button,.row select{min-width:0}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+ .bon{grid-template-columns:1fr}
+ .modal{padding:8px}.modal .box{padding:16px}
+ .stage{width:100%;height:min(430px,112vw)}
+ .troop{width:84px}.troop.blue{left:4%}.troop.red{right:4%}
+ .troop.blue.charge{transform:translateX(36px)}.troop.red.charge{transform:translateX(-36px)}
+ .pcard{min-width:96px;padding-right:5px}.pcard img{width:28px;height:34px}
+ .banner{max-width:92vw}.banner .bskill{font-size:16px;white-space:normal}
+ .totalbar{left:3%;right:3%}
+}
 </style>
 </head>
 <body>
-<header><h1>人中之龍配裝試算（朋友同步版）</h1><div id="sync">載入中…</div></header>
+<header><button id="installBtn" type="button">安裝到主畫面</button><h1>人中之龍配裝試算（朋友同步版）</h1><div id="sync">載入中…</div></header>
 <nav>
-<button data-tab="calc" class="on">試算</button>
-<button data-tab="partners">夥伴</button>
-<button data-tab="treasures">寶物</button>
-<button data-tab="blueprints">圖紙</button>
-<button data-tab="hostesses">女公關</button>
-<button data-tab="compare">方案對比</button>
-<button data-tab="sim">模擬對戰</button>
-<button data-tab="pay">課金</button>
+<button data-tab="calc" class="on"><span class="ic">⚙</span><span>試算</span>
+<button data-tab="partners"><span class="ic">👥</span><span>夥伴</span>
+<button data-tab="treasures"><span class="ic">💎</span><span>寶物</span>
+<button data-tab="blueprints"><span class="ic">🎩</span><span>圖紙</span>
+<button data-tab="hostesses"><span class="ic">💃</span><span>女公關</span>
+<button data-tab="compare"><span class="ic">⚖</span><span>對比</span>
+<button data-tab="sim"><span class="ic">⚔</span><span>模擬</span>
+<button data-tab="pay"><span class="ic">💳</span><span>課金</span>
 </nav>
 <main id="app">載入數據中…</main>
 <div id="modal"></div>
@@ -862,6 +897,12 @@ function bindSim(){
 try{const c=localStorage.getItem('yakuza-cache');applyRows(c?JSON.parse(c):SEED,'載入本機數據，同步緊…');}catch(_){applyRows(SEED,'載入本機數據，同步緊…');}
 loadAll();
 setInterval(loadAll,15000);
+// 安裝到主畫面說明
+(function(){var b=document.getElementById('installBtn');if(!b)return;
+ if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches){b.style.display='none';return;}
+ b.onclick=function(){alert('iPhone 安裝方法：\n1. 用 Safari 開呢頁\n2. 㩒底部「分享」掣\n3. 揀「加入主畫面」\n4. 㩒「加入」\n之後喺主畫面㩒圖示，就會似 App 咁開。');};
+})();
+
 </script>
 </body>
 </html>
