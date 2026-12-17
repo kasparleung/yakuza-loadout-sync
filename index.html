@@ -666,8 +666,7 @@ function viewSim(){
     });
     return h+'</div>';
   };
-  return '<div class="card" style="border-color:#c9a227"><b>總長（測試隊）</b><div class="note">'+esc(TEST_TEAM.note)+'</div><div class="row" style="margin-top:6px"><button class="primary" onclick="loadTestTeam(\'red\')">載入總長（測試隊）做紅隊</button><button onclick="loadTestTeam(\'blue\')">載入總長（測試隊）做藍隊</button></div></div>'
-    +'<div class="note" style="margin-bottom:8px">模擬係估算：照戰鬥影片形式回放，傷害以武藝/智慧、耐力、流派克制（體&gt;心&gt;技&gt;體）、陣型效果同技能文字機率/係數簡化計算，未計齊寶物特性，圖紙同女公關效果簡化計入，唔等於遊戲真結果。基礎數值未入（0）嘅夥伴用同級估算值。</div>'
+  return '<div class="note" style="margin-bottom:8px">模擬係估算：照戰鬥影片形式回放，傷害以武藝/智慧、耐力、流派克制（體&gt;心&gt;技&gt;體）、陣型效果同技能文字機率/係數簡化計算，未計齊寶物特性，圖紙同女公關效果簡化計入，唔等於遊戲真結果。基礎數值未入（0）嘅夥伴用同級估算值。</div>'
     +team('blue','藍隊（我方）','#7db4ff')+team('red','紅隊（敵方）','#ff9a8a')
     +'<div class="row" style="margin:10px 0"><button class="primary" id="simStart" style="flex:1;padding:12px">開始模擬</button>'
     +'<button id="simSpeedBtn">速度 x1</button><button id="simPauseBtn">暫停</button><button id="simSkipBtn">跳過睇結果</button></div>'
