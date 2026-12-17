@@ -84,6 +84,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#e8c85a;font-size:13px}
 <button data-tab="hostesses">女公關</button>
 <button data-tab="compare">方案對比</button>
 <button data-tab="sim">模擬對戰</button>
+<button data-tab="pay">課金</button>
 </nav>
 <main id="app">載入數據中…</main>
 <div id="modal"></div>
@@ -281,6 +282,14 @@ function statsTable(c){
 function opts(arr,sel,extra){
   return (extra||'')+arr.map(x=>'<option value="'+x.id+'"'+(x.id==sel?' selected':'')+'>'+esc(x.name)+(x._local?'（本地）':'')+'</option>').join('');
 }
+function viewPay(){
+  return '<div class="card" style="text-align:center;padding:28px 18px">'
+  +'<h2 style="margin:0 0 10px">課金</h2>'
+  +'<p class="note" style="text-align:left">呢度連去 BBGame 官方課金商店。課金前請核對自己嘅遊戲帳戶同金額，付款會喺官方頁面完成，呢個配裝頁唔經手任何付款資料。</p>'
+  +'<a href="https://pay.bbgame.global/pay/store/57" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:14px;padding:16px 34px;font-size:20px;font-weight:700;border-radius:12px;background:#c0392b;color:#fff;text-decoration:none">前往官方課金商店</a>'
+  +'<p class="note" style="margin-top:14px">官方連結：pay.bbgame.global/pay/store/57（㩒掣會開新分頁）</p>'
+  +'</div>';
+}
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   const el=document.getElementById('app');
@@ -290,6 +299,7 @@ function render(){
   else if(tab==='blueprints')el.innerHTML=viewBlueprints();
   else if(tab==='hostesses')el.innerHTML=viewHostesses();
   else if(tab==='sim')el.innerHTML=viewSim();
+  else if(tab==='pay')el.innerHTML=viewPay();
   else el.innerHTML=viewCompare();
   bind();
 }
