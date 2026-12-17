@@ -33,6 +33,45 @@ td:first-child,th:first-child{text-align:left;color:#b9c0d0}
 .note{font-size:12px;color:#9aa3b5;line-height:1.6}
 details{margin-top:8px}summary{cursor:pointer;color:#e8c85a;font-size:13px}
 .skill{font-size:12px;color:#c6ccda;white-space:pre-wrap;line-height:1.6;margin-top:6px}
+.stage{position:relative;height:430px;border-radius:12px;overflow:hidden;border:1px solid #454b5e;background:linear-gradient(180deg,#3a4152 0%,#2c313f 34%,#23262f 100%)}
+.stage .road{position:absolute;left:0;right:0;top:30%;bottom:8%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),linear-gradient(180deg,#4a4f5c,#333743);transform:perspective(300px) rotateX(18deg);transform-origin:top}
+.stage:before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:repeating-linear-gradient(90deg,#22262f 0 54px,#2e3442 54px 108px);opacity:.85}
+.totalbar{position:absolute;top:8px;left:10%;right:10%;height:20px;display:flex;z-index:6;font-size:11px;font-weight:700}
+.totalbar .tb{height:100%;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;transition:width .4s}
+.totalbar .blue{background:rgba(43,94,180,.9);justify-content:flex-start;border-radius:5px 0 0 5px}
+.totalbar .red{background:rgba(176,48,40,.9);justify-content:flex-end;margin-left:auto;border-radius:0 5px 5px 0}
+.cards{position:absolute;z-index:6;display:flex;flex-direction:column;gap:5px}
+.cards.blue{top:36px;left:8px}.cards.red{bottom:8px;right:8px}
+.pcard{display:flex;gap:6px;align-items:center;background:rgba(10,12,18,.78);border:1px solid #2b5eb4;border-radius:8px;padding:3px 8px 3px 3px;min-width:128px}
+.pcard.red{border-color:#b03028}
+.pcard img{width:34px;height:40px;object-fit:cover;border-radius:5px}
+.pcard .pname{font-size:12px;font-weight:700;line-height:1.2}
+.pcard .ptroop{font-size:13px;color:#e8c85a;font-weight:700}
+.pcard.dead{opacity:.38;filter:grayscale(1)}
+.troop{position:absolute;width:118px;z-index:4;transition:transform .42s ease;text-align:center}
+.troop.blue{left:16%}.troop.red{right:16%}
+.troop.blue.charge{transform:translateX(74px)}.troop.red.charge{transform:translateX(-74px)}
+.troop .fig{display:inline-block;width:11px;height:21px;margin:1px 2px;border-radius:5px 5px 2px 2px;position:relative;vertical-align:top}
+.troop .fig:before{content:"";position:absolute;top:-7px;left:2px;width:7px;height:7px;border-radius:50%;background:#e8c39a}
+.troop .fig.blue{background:#2b5eb4}.troop .fig.red{background:#b03028}
+.troop .tname{font-size:11px;font-weight:700;text-shadow:0 1px 3px #000;margin-top:3px}
+.troop.dead{opacity:.3;filter:grayscale(1)}
+.troop.glow{filter:drop-shadow(0 0 12px #ffd94d)}
+.floatbox{position:absolute;left:0;right:0;top:-16px;pointer-events:none}
+.floatnum{position:absolute;font-weight:800;text-shadow:0 1px 3px #000;animation:floatUp 1.05s ease-out forwards;white-space:nowrap}
+.floatnum.dmg{color:#ff9a2e;font-size:17px}
+.floatnum.crit{color:#ffd94d;font-size:23px}
+.floatnum.heal{color:#5ee07a;font-size:16px}
+.floatnum.buff{color:#bfe3ff;font-size:12px}
+@keyframes floatUp{from{transform:translateY(6px);opacity:0}18%{opacity:1}to{transform:translateY(-34px);opacity:0}}
+.banner{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);z-index:8;display:flex;gap:10px;align-items:center;background:rgba(10,12,18,.88);border:2px solid #c9a227;border-radius:12px;padding:8px 16px 8px 8px;opacity:0;pointer-events:none;transition:all .22s;max-width:88%}
+.banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.banner.blue{border-color:#2b5eb4}.banner.red{border-color:#b03028}
+.banner img{width:58px;height:68px;object-fit:cover;border-radius:8px}
+.banner .bname{font-size:12px;color:#9aa3b5}
+.banner .bskill{font-size:21px;font-weight:800;color:#e8c85a;white-space:nowrap}
+.roundtag{position:absolute;left:10px;bottom:10px;z-index:6;background:rgba(10,12,18,.82);border:1px solid #c9a227;color:#e8c85a;font-weight:800;border-radius:8px;padding:5px 12px}
+@media(max-width:560px){.stage{height:400px}.troop{width:92px}.troop.blue{left:7%}.troop.red{right:7%}.troop.blue.charge{transform:translateX(44px)}.troop.red.charge{transform:translateX(-44px)}.pcard{min-width:108px}.banner .bskill{font-size:17px}}
 </style>
 </head>
 <body>
@@ -42,6 +81,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#e8c85a;font-size:13px}
 <button data-tab="partners">夥伴</button>
 <button data-tab="treasures">寶物</button>
 <button data-tab="compare">方案對比</button>
+<button data-tab="sim">模擬對戰</button>
 </nav>
 <main id="app">載入數據中…</main>
 <div id="modal"></div>
@@ -84,7 +124,7 @@ function applyRows(rows,label){
     if(!byId(loadouts,cmpA))cmpA=loadouts[0]&&loadouts[0].id;
     if(!byId(loadouts,cmpB))cmpB=(loadouts[1]||loadouts[0]||{}).id;
     document.getElementById('sync').textContent=label+'｜夥伴 '+partners.length+'・寶物 '+treasures.length+'・方案 '+loadouts.length;
-    if(!document.querySelector('.modal'))render();
+    if(!document.querySelector('.modal')&&!(tab==='sim'&&simPlaying))render();
 }
 let syncFails=0;
 async function loadAll(){
@@ -146,6 +186,7 @@ function render(){
   if(tab==='calc')el.innerHTML=viewCalc();
   else if(tab==='partners')el.innerHTML=viewPartners();
   else if(tab==='treasures')el.innerHTML=viewTreasures();
+  else if(tab==='sim')el.innerHTML=viewSim();
   else el.innerHTML=viewCompare();
   bind();
 }
@@ -249,6 +290,7 @@ function bind(){
   document.querySelectorAll('[data-school]').forEach(b=>b.onclick=()=>{pSchool=b.dataset.school;render();});
   const ts=document.getElementById('tSearch');
   if(ts)ts.oninput=()=>{tSearch=ts.value;const v=ts.selectionStart;render();const n=document.getElementById('tSearch');n.focus();n.setSelectionRange(v,v);};
+  bindSim();
   const ca=document.getElementById('cmpA'),cb=document.getElementById('cmpB');
   if(ca)ca.onchange=()=>{cmpA=+ca.value;render();};
   if(cb)cb.onchange=()=>{cmpB=+cb.value;render();};
@@ -337,6 +379,281 @@ function editTreasure(id){
     try{await upsert('treasure',t);closeModal();}catch(e){alert('儲存失敗：'+e.message);}
   };
 }
+// ===== 模擬對戰（影片形式回放）=====
+let simSel={blue:{ids:[null,null,null],formation:'荊棘陣',troops:[13600,13600,13600]},
+            red:{ids:[null,null,null],formation:'剃刀陣',troops:[13600,13600,13600]}};
+let simEvents=[],simIdx=0,simTimer=null,simSpeed=1,simPaused=false,simPlaying=false,simUnits=[];
+function simDefaultIds(){
+  const find=n=>{const p=partners.find(x=>x.name===n);return p?p.id:(partners[0]&&partners[0].id);};
+  if(!simSel.blue.ids[0])simSel.blue.ids=[find('桐生一馬'),find('品田辰雄'),find('柏木修')];
+  if(!simSel.red.ids[0])simSel.red.ids=[find('西谷譽'),find('澤村遙'),find('南希')];
+}
+function skillName(p){
+  const m=(p.skill||'').match(/《([^》]+)》/);
+  return m?m[1]:p.name+'技能';
+}
+function viewSim(){
+  simDefaultIds();
+  const team=(side,label,color)=>{
+    const s=simSel[side];
+    let h='<div class="card"><b style="color:'+color+'">'+label+'</b>'
+      +'<div class="row" style="margin-top:6px"><span>陣型</span><select data-simform="'+side+'">'
+      +FORMATIONS.map(f=>'<option'+(f.name===s.formation?' selected':'')+'>'+f.name+'</option>').join('')+'</select>'
+      +'<span class="sub">'+(FORMATIONS.find(f=>f.name===s.formation)||{}).desc+'</span></div>';
+    s.ids.forEach((id,i)=>{
+      const p=byId(partners,id);
+      h+='<div class="row" style="margin-top:6px">'
+        +(p&&p.imageUrl?'<img src="'+esc(p.imageUrl)+'" style="width:40px;height:48px;object-fit:cover;border-radius:6px" alt="">':'')
+        +'<select data-sim="'+side+'" data-i="'+i+'" style="flex:1;min-width:120px">'+opts(partners,id)+'</select>'
+        +'<span class="sub">打手</span><input type="number" data-simtroop="'+side+'" data-i="'+i+'" value="'+s.troops[i]+'" style="width:90px">'
+        +(p&&!p.martial&&!p.wisdom?'<span class="sub" style="color:#e8c85a">數值未入，用估算</span>':'')
+        +'</div>';
+    });
+    return h+'</div>';
+  };
+  return '<div class="note" style="margin-bottom:8px">模擬係估算：照戰鬥影片形式回放，傷害以武藝/智慧、耐力、流派克制（體&gt;心&gt;技&gt;體）、陣型效果同技能文字機率/係數簡化計算，未計齊寶物特性，唔等於遊戲真結果。基礎數值未入（0）嘅夥伴用同級估算值。</div>'
+    +team('blue','藍隊（我方）','#7db4ff')+team('red','紅隊（敵方）','#ff9a8a')
+    +'<div class="row" style="margin:10px 0"><button class="primary" id="simStart" style="flex:1;padding:12px">開始模擬</button>'
+    +'<button id="simSpeedBtn">速度 x1</button><button id="simPauseBtn">暫停</button><button id="simSkipBtn">跳過睇結果</button></div>'
+    +'<div id="simStage"></div><div id="simResult"></div>';
+}
+function simUnit(side,i){
+  const s=simSel[side],p=byId(partners,s.ids[i]);
+  const fm=FORMATIONS.find(f=>f.name===s.formation)||FORMATIONS[6];
+  const fs=fm.slots[i],bon=Object.assign({},p.bonuses||{},fs[0]==='前排'?fm.front:fm.back);
+  const est=!p.martial&&!p.wisdom;
+  const EST={'體':{martial:720,wisdom:520,endurance:680,speed:580},'心':{martial:560,wisdom:830,endurance:680,speed:620},'技':{martial:760,wisdom:560,endurance:620,speed:640}}[p.school]||{martial:700,wisdom:650,endurance:650,speed:600};
+  const base={martial:p.martial||EST.martial,wisdom:p.wisdom||EST.wisdom,endurance:p.endurance||EST.endurance,speed:p.speed||EST.speed};
+  const st={};
+  ['martial','wisdom','endurance','speed'].forEach(k=>st[k]=base[k]*(1+(bon[k+'Pct']||0)/100));
+  return{side:side,i:i,p:p,pos:fs[0],hit:fs[1],troops:+s.troops[i]||13600,max:+s.troops[i]||13600,
+    st:st,bon:bon,est:est,buff:0,dmgDone:0,healDone:0,alive:true,
+    atk:Math.max(st.martial,st.wisdom),phys:st.martial>=st.wisdom};
+}
+const SCHOOL_BEAT={'體':'心','心':'技','技':'體'};
+function simDamage(att,def,coeff,kind){
+  let d=att.atk*coeff*1.7;
+  d*=1+((att.bon.physDmg||0)+(att.bon.dmgDealt||0)+(kind==='normal'?(att.bon.normalDmg||0):0))/100;
+  d*=1+att.buff/100;
+  if(SCHOOL_BEAT[att.p.school]===def.p.school)d*=1.07;
+  else if(SCHOOL_BEAT[def.p.school]===att.p.school)d*=0.93;
+  d*=620/(620+def.st.endurance*0.32);
+  d*=1-Math.min(60,(def.bon.dmgReduce||0))/100;
+  d*=0.9+Math.random()*0.2;
+  const crit=Math.random()*100<5+(att.bon.crit||0);
+  if(crit)d*=1.5;
+  return{dmg:Math.max(30,Math.round(d)),crit:crit};
+}
+function pickTarget(units,side){
+  const alive=units.filter(u=>u.side!==side&&u.alive);
+  if(!alive.length)return null;
+  let r=Math.random()*alive.reduce((a,u)=>a+u.hit,0);
+  for(const u of alive){r-=u.hit;if(r<=0)return u;}
+  return alive[alive.length-1];
+}
+function parseSkill(p){
+  const t=p.skill||'';
+  const chanceM=t.match(/發動率[：:]?\s*(\d+)%/)||t.match(/(\d+)%機率/);
+  const coeffM=t.match(/(\d+(?:\.\d+)?)%(?:額外)?(?:物理|特殊)傷害/);
+  return{chance:chanceM?Math.min(70,Math.max(30,+chanceM[1])):50,
+    coeff:coeffM?Math.min(2.4,Math.max(0.7,+coeffM[1]/100)):1.5,
+    heal:/治療|回復/.test(t),aoe:/全體/.test(t),two:/2名|2人|敵2/.test(t)};
+}
+function buildBattle(){
+  const units=[0,1,2].map(i=>simUnit('blue',i)).concat([0,1,2].map(i=>simUnit('red',i)));
+  const ev=[];
+  const snap=()=>units.map(u=>Math.max(0,Math.round(u.troops)));
+  // 戰前回合：領導/被動逐個觸發
+  ev.push({type:'round',label:'戰前回合',snap:snap()});
+  units.forEach(u=>{
+    u.buff=Math.min(15,u.buff+5);
+    ev.push({type:'banner',unit:u,skill:skillName(u.p),float:'造成傷害提升',snap:snap()});
+  });
+  let round=0,winner=null;
+  const hit=(att,def,coeff,kind,label)=>{
+    if(!def.alive)return;
+    const r=simDamage(att,def,coeff,kind);
+    def.troops-=r.dmg;att.dmgDone+=r.dmg;
+    if(def.troops<=0){def.troops=0;def.alive=false;}
+    ev.push({type:'hit',att:att,def:def,dmg:r.dmg,crit:r.crit,label:label||'',snap:snap()});
+  };
+  while(round<15&&!winner){
+    round++;
+    ev.push({type:'round',label:'回合 '+round,snap:snap()});
+    const order=units.filter(u=>u.alive).sort((a,b)=>b.st.speed-a.st.speed);
+    for(const u of order){
+      if(!u.alive)continue;
+      if(!units.some(x=>x.side!==u.side&&x.alive))break;
+      const sk=parseSkill(u.p);
+      if(Math.random()*100<sk.chance){
+        ev.push({type:'banner',unit:u,skill:skillName(u.p),float:sk.heal?'治療':'',snap:snap()});
+        if(sk.heal){
+          const allies=units.filter(x=>x.side===u.side&&x.alive).sort((a,b)=>a.troops/a.max-b.troops/b.max);
+          const tgt=allies[0],amt=Math.round(u.st.endurance*0.55*(0.9+Math.random()*0.2));
+          tgt.troops=Math.min(tgt.max,tgt.troops+amt);u.healDone+=amt;
+          ev.push({type:'heal',att:u,def:tgt,amt:amt,snap:snap()});
+          const t2=pickTarget(units,u.side);if(t2)hit(u,t2,sk.coeff*0.7,'skill');
+        }else if(sk.aoe){
+          units.filter(x=>x.side!==u.side&&x.alive).forEach(t=>hit(u,t,sk.coeff*0.75,'skill'));
+        }else if(sk.two){
+          const ts=units.filter(x=>x.side!==u.side&&x.alive).slice(0,2);
+          ts.forEach(t=>hit(u,t,sk.coeff*0.85,'skill'));
+        }else{
+          const t=pickTarget(units,u.side);if(t)hit(u,t,sk.coeff,'skill');
+        }
+      }else{
+        const t=pickTarget(units,u.side);
+        if(t){
+          hit(u,t,1.05,'normal');
+          if(t.alive&&Math.random()*100<(u.bon.combo||0)){
+            const t2=pickTarget(units,u.side);if(t2)hit(u,t2,0.65,'normal','連擊');
+          }
+          if(t.alive&&Math.random()*100<(t.bon.counter||0))hit(t,u,0.7,'normal','反擊');
+        }
+      }
+      if(!units.some(x=>x.side==='blue'&&x.alive))winner='red';
+      if(!units.some(x=>x.side==='red'&&x.alive))winner='blue';
+      if(winner)break;
+    }
+  }
+  if(!winner){
+    const bp=units.filter(u=>u.side==='blue').reduce((a,u)=>a+u.troops/u.max,0);
+    const rp=units.filter(u=>u.side==='red').reduce((a,u)=>a+u.troops/u.max,0);
+    winner=bp>=rp?'blue':'red';
+  }
+  ev.push({type:'end',winner:winner,round:round,snap:snap()});
+  return{units:units,events:ev,winner:winner,round:round};
+}
+function stageHTML(units){
+  const figs=u=>{let h='';for(let k=0;k<12;k++)h+='<span class="fig '+u.side+'" data-fig="'+k+'"></span>';return h;};
+  const group=u=>'<div class="troop '+u.side+'" id="troop-'+u.side+'-'+u.i+'" style="top:'+(18+u.i*27)+'%">'+figs(u)
+    +'<div class="tname">'+esc(u.p.name)+'</div><div class="floatbox"></div></div>';
+  const cards=side=>units.filter(u=>u.side===side).map(u=>
+    '<div class="pcard '+side+'" id="pcard-'+side+'-'+u.i+'">'
+    +(u.p.imageUrl?'<img src="'+esc(u.p.imageUrl)+'" alt="">':'')
+    +'<div><div class="pname">'+esc(u.p.name)+'</div><div class="ptroop" id="ptroop-'+side+'-'+u.i+'">'+u.max.toLocaleString()+'</div></div></div>').join('');
+  return '<div class="stage"><div class="road"></div>'
+    +'<div class="totalbar"><span class="tb blue" id="tot-blue"></span><span class="tb red" id="tot-red"></span></div>'
+    +'<div class="cards blue">'+cards('blue')+'</div><div class="cards red">'+cards('red')+'</div>'
+    +units.map(group).join('')
+    +'<div class="banner" id="simBanner"></div>'
+    +'<div class="roundtag" id="simRound">戰前回合</div></div>';
+}
+function applySnap(snap){
+  simUnits.forEach((u,idx)=>{
+    const t=snap[idx];
+    const el=document.getElementById('ptroop-'+u.side+'-'+u.i);
+    if(el)el.textContent=t.toLocaleString();
+    const g=document.getElementById('troop-'+u.side+'-'+u.i);
+    if(g){
+      const show=Math.ceil(12*t/u.max);
+      g.querySelectorAll('.fig').forEach((f,k)=>f.style.visibility=k<show?'visible':'hidden');
+      g.classList.toggle('dead',t<=0);
+    }
+    const c=document.getElementById('pcard-'+u.side+'-'+u.i);
+    if(c)c.classList.toggle('dead',t<=0);
+  });
+  ['blue','red'].forEach(side=>{
+    const tot=simUnits.filter(u=>u.side===side).reduce((a,u)=>a+snap[simUnits.indexOf(u)],0);
+    const max=simUnits.filter(u=>u.side===side).reduce((a,u)=>a+u.max,0);
+    const el=document.getElementById('tot-'+side);
+    if(el){el.textContent=tot.toLocaleString()+' / '+max.toLocaleString();el.style.width=(50*tot/max)+'%';}
+  });
+}
+function floatText(unit,text,cls){
+  const g=document.getElementById('troop-'+unit.side+'-'+unit.i);
+  if(!g)return;
+  const box=g.querySelector('.floatbox');
+  const s=document.createElement('div');s.className='floatnum '+cls;s.textContent=text;
+  s.style.left=(20+Math.random()*50)+'%';
+  box.appendChild(s);setTimeout(()=>s.remove(),1100/simSpeed);
+}
+function playEvent(e){
+  if(e.snap)applySnap(e.snap);
+  const banner=document.getElementById('simBanner');
+  if(e.type==='round'){
+    document.getElementById('simRound').textContent=e.label;
+    if(banner)banner.classList.remove('show');
+  }else if(e.type==='banner'){
+    if(banner){
+      banner.innerHTML=(e.unit.p.imageUrl?'<img src="'+esc(e.unit.p.imageUrl)+'" alt="">':'')
+        +'<div><div class="bname">'+esc(e.unit.p.name)+'</div><div class="bskill">'+esc(e.skill)+'</div></div>';
+      banner.className='banner show '+e.unit.side;
+    }
+    const g=document.getElementById('troop-'+e.unit.side+'-'+e.unit.i);
+    if(g){g.classList.add('glow');setTimeout(()=>g.classList.remove('glow'),700/simSpeed);}
+    if(e.float)floatText(e.unit,e.float,'buff');
+  }else if(e.type==='hit'){
+    const g=document.getElementById('troop-'+e.att.side+'-'+e.att.i);
+    if(g){g.classList.add('charge');setTimeout(()=>g.classList.remove('charge'),450/simSpeed);}
+    floatText(e.def,(e.label?e.label+' ':'')+'-'+e.dmg.toLocaleString(),e.crit?'crit':'dmg');
+  }else if(e.type==='heal'){
+    floatText(e.def,'+'+e.amt.toLocaleString(),'heal');
+  }else if(e.type==='end'){
+    showSimResult(e);
+  }
+}
+function showSimResult(e){
+  simPlaying=false;
+  const el=document.getElementById('simResult');
+  if(!el)return;
+  const rows=side=>simUnits.filter(u=>u.side===side).map(u=>
+    '<tr><td>'+esc(u.p.name)+'</td><td>'+Math.max(0,Math.round(u.troops)).toLocaleString()+' / '+u.max.toLocaleString()
+    +'</td><td>'+u.dmgDone.toLocaleString()+'</td><td>'+u.healDone.toLocaleString()+'</td></tr>').join('');
+  const bt=simUnits.filter(u=>u.side==='blue'),rt=simUnits.filter(u=>u.side==='red');
+  el.innerHTML='<div class="card" style="text-align:center"><div style="font-size:26px;font-weight:800;color:'+(e.winner==='blue'?'#7db4ff':'#ff9a8a')+'">'
+    +(e.winner==='blue'?'藍隊勝利':'紅隊勝利')+'</div>'
+    +'<div class="sub">'+e.round+' 回合｜藍隊剩 '+bt.reduce((a,u)=>a+Math.max(0,Math.round(u.troops)),0).toLocaleString()
+    +' / '+bt.reduce((a,u)=>a+u.max,0).toLocaleString()+'｜紅隊剩 '
+    +rt.reduce((a,u)=>a+Math.max(0,Math.round(u.troops)),0).toLocaleString()+' / '+rt.reduce((a,u)=>a+u.max,0).toLocaleString()+'</div>'
+    +'<table><tr><th>夥伴</th><th>剩餘打手</th><th>造成傷害</th><th>治療</th></tr>'
+    +rows('blue')+rows('red')+'</table>'
+    +'<div class="note">模擬估算，唔等於遊戲真結果；再㩒「開始模擬」可以重打一場（隨機結果會唔同）。</div></div>';
+}
+function stepSim(){
+  if(simPaused||!simPlaying)return;
+  if(simIdx>=simEvents.length){simPlaying=false;return;}
+  const e=simEvents[simIdx++];
+  playEvent(e);
+  if(simIdx<simEvents.length){
+    const wait=e.type==='banner'?950:e.type==='round'?800:620;
+    simTimer=setTimeout(stepSim,wait/simSpeed);
+  }else simPlaying=false;
+}
+function startSim(){
+  clearTimeout(simTimer);
+  const b=buildBattle();
+  simUnits=b.units;simEvents=b.events;simIdx=0;simPaused=false;simPlaying=true;
+  document.getElementById('simStage').innerHTML=stageHTML(simUnits);
+  document.getElementById('simResult').innerHTML='';
+  applySnap(simUnits.map(u=>u.max));
+  const pb=document.getElementById('simPauseBtn');if(pb)pb.textContent='暫停';
+  stepSim();
+}
+function bindSim(){
+  document.querySelectorAll('[data-sim]').forEach(sel=>sel.onchange=()=>{
+    simSel[sel.dataset.sim].ids[+sel.dataset.i]=+sel.value;render();
+  });
+  document.querySelectorAll('[data-simform]').forEach(sel=>sel.onchange=()=>{
+    simSel[sel.dataset.simform].formation=sel.value;render();
+  });
+  document.querySelectorAll('[data-simtroop]').forEach(inp=>inp.onchange=()=>{
+    simSel[inp.dataset.simtroop].troops[+inp.dataset.i]=Math.max(1,+inp.value||13600);
+  });
+  const st=document.getElementById('simStart');if(st)st.onclick=startSim;
+  const sp=document.getElementById('simSpeedBtn');
+  if(sp)sp.onclick=()=>{simSpeed=simSpeed===1?3:1;sp.textContent='速度 x'+simSpeed;};
+  const pa=document.getElementById('simPauseBtn');
+  if(pa)pa.onclick=()=>{simPaused=!simPaused;pa.textContent=simPaused?'繼續':'暫停';if(!simPaused)stepSim();};
+  const sk=document.getElementById('simSkipBtn');
+  if(sk)sk.onclick=()=>{
+    if(!simEvents.length)return;
+    clearTimeout(simTimer);simPaused=false;
+    while(simIdx<simEvents.length){const e=simEvents[simIdx++];if(e.type==='end'){applySnap(e.snap);showSimResult(e);}}
+    simPlaying=false;
+  };
+}
+
 try{const c=localStorage.getItem('yakuza-cache');applyRows(c?JSON.parse(c):SEED,'載入本機數據，同步緊…');}catch(_){applyRows(SEED,'載入本機數據，同步緊…');}
 loadAll();
 setInterval(loadAll,15000);
